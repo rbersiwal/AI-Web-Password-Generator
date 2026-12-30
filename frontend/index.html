@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyNest — Password Generator</title><link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/">◈ KeyNest</a><nav><button class="ghost" id="loginNav">Log in</button><button class="primary small" id="registerNav">Create account</button></nav></header>
+<main class="layout">
+<section class="intro"><div class="eyebrow">YOUR DIGITAL LIFE, LOCKED DOWN</div><h1>Passwords that are<br><span>strong by design.</span></h1><p>Create secure, random passwords or memorable passphrases in seconds. Save them in your private vault when you sign in.</p><div class="trust"><span>✓ Cryptographically secure</span><span>✓ Encrypted vault</span><span>✓ Free to use</span></div></section>
+<section class="card generator">
+<div class="card-head"><div><div class="eyebrow">PASSWORD STUDIO</div><h2>Generate a password</h2></div><span class="badge">● READY</span></div>
+<div class="result"><input id="result" readonly placeholder="Your password will appear here"><button id="copy" title="Copy password">Copy</button></div>
+<div class="strength"><div class="strength-line"><span id="strengthText">Waiting for password</span><span id="lengthText">0 characters</span></div><div class="bar"><i id="bar"></i></div></div>
+<div class="row"><label for="length">Password length</label><strong id="lengthValue">18</strong></div><input id="length" type="range" min="8" max="64" value="18">
+<div class="checks">
+<label><input type="checkbox" id="uppercase" checked> Uppercase <small>ABC</small></label>
+<label><input type="checkbox" id="lowercase" checked> Lowercase <small>abc</small></label>
+<label><input type="checkbox" id="numbers" checked> Numbers <small>123</small></label>
+<label><input type="checkbox" id="symbols" checked> Symbols <small>!@#</small></label>
+</div>
+<button class="primary full" id="generate">↻ Generate secure password</button>
+<div class="divider"><span>OR TRY SOMETHING MEMORABLE</span></div>
+<label class="field-label" for="preferences">A theme or preference (optional)</label><input class="text-input" id="preferences" placeholder="e.g. nature, astronomy, music">
+<button class="secondary full" id="memorable">✦ Create memorable password</button>
+<div class="save-row"><input class="text-input" id="label" placeholder="Name this password (e.g. Email)"><button class="primary" id="save">Save to vault</button></div>
+<p class="hint" id="message">Tip: use at least 16 characters for important accounts.</p>
+</section>
+<section class="card vault" id="vault"><div class="card-head"><div><div class="eyebrow">PRIVATE STORAGE</div><h2>Your password vault</h2></div><span class="badge muted" id="authStatus">NOT SIGNED IN</span></div>
+<div id="authPanel"><p class="muted-text">Create an account or log in to save and manage your encrypted passwords.</p><div class="auth-fields"><input class="text-input" id="username" placeholder="Username"><input class="text-input" id="authPassword" type="password" placeholder="Password (8+ characters)"></div><div class="auth-actions"><button class="primary" id="register">Create account</button><button class="secondary" id="login">Log in</button></div></div>
+<div id="vaultPanel" hidden><div class="vault-top"><span id="welcome"></span><button class="ghost" id="logout">Log out</button></div><div id="savedList" class="saved-list"></div></div>
+</section>
+</main><footer>KeyNest · Built with Flask, Go, and secure encryption principles. Never reuse passwords.</footer>
+<script src="/js/app.js"></script></body></html>
