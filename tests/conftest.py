@@ -1,6 +1,6 @@
-import os, sys, pytest
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
-from app import create_app
+import pytest
+from backend.app import create_app
+from cryptography.fernet import Fernet
 from cryptography.fernet import Fernet
 
 @pytest.fixture()
