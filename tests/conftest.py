@@ -1,7 +1,8 @@
 import pytest
+from cryptography.fernet import Fernet
+
 from backend.app import create_app
-from cryptography.fernet import Fernet
-from cryptography.fernet import Fernet
+
 
 @pytest.fixture()
 def app(tmp_path):

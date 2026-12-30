@@ -1,5 +1,8 @@
-import os, sqlite3
+import os
+import sqlite3
+
 from flask import current_app, g
+
 
 def _sqlite_path(url):
     if url.startswith("sqlite:///"):
@@ -10,8 +13,9 @@ def get_db():
     if "db" not in g:
         url = current_app.config["DATABASE"]
         if url.startswith(("mysql://", "mysql+pymysql://")):
-            import pymysql
             from urllib.parse import urlparse
+
+            import pymysql
             parsed = urlparse(url.replace("mysql+pymysql://", "mysql://", 1))
             conn = pymysql.connect(host=parsed.hostname, port=parsed.port or 3306,
                 user=parsed.username, password=parsed.password, database=parsed.path.lstrip("/"),

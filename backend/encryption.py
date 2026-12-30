@@ -1,5 +1,7 @@
 import os
+
 from cryptography.fernet import Fernet
+
 
 def _fernet(key):
     key = key or os.getenv("FERNET_KEY", "")
